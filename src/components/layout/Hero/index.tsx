@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { FaEnvelope, FaGithub, FaLinkedin } from 'react-icons/fa';
-import profilePic from '../assets/rohan_panda_portrait.jpg';
-import { greeting, socialMediaLinks } from '../portfolio';
+import profilePic from '../../../assets/rohan_panda_portrait.jpg';
+import { greeting, socialMediaLinks } from '../../../data/portfolio';
 import './Hero.css';
 
 const MotionDiv = motion.div;

@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { FaArrowRight, FaCalendarAlt, FaFolder } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
-import { useBlogData } from '../../hooks/useBlogData';
+import { useBlogData } from '../../../hooks/useBlogData';
 import './BlogPreview.css';
 
 const MotionDiv = motion.div;
@@ -9,6 +9,28 @@ const MotionDiv = motion.div;
 const BlogPreview = () => {
   const { folders, getRecentPosts, loading, error } = useBlogData();
   const recentPosts = getRecentPosts(3);
+
+  // Generate consistent subtle colors for topic tags
+  const getTopicColor = (topic: string) => {
+    const colors = [
+      { bg: '#EFF6FF', text: '#1D4ED8' }, // blue
+      { bg: '#ECFDF5', text: '#047857' }, // emerald
+      { bg: '#FFFBEB', text: '#B45309' }, // amber
+      { bg: '#FEF2F2', text: '#DC2626' }, // red
+      { bg: '#F3E8FF', text: '#7C3AED' }, // violet
+      { bg: '#ECFEFF', text: '#0891B2' }, // cyan
+      { bg: '#F7FEE7', text: '#65A30D' }, // lime
+      { bg: '#FFF7ED', text: '#EA580C' }, // orange
+      { bg: '#FDF2F8', text: '#DB2777' }, // pink
+      { bg: '#EEF2FF', text: '#4F46E5' }, // indigo
+    ];
+
+    let hash = 0;
+    for (let i = 0; i < topic.length; i++) {
+      hash = ((hash << 5) - hash + topic.charCodeAt(i)) & 0xffffffff;
+    }
+    return colors[Math.abs(hash) % colors.length];
+  };
 
   if (loading) {
     return (

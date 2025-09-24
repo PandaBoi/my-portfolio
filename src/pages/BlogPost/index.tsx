@@ -3,8 +3,9 @@ import { FaArrowLeft, FaCalendarAlt, FaClock, FaTags } from 'react-icons/fa';
 import ReactMarkdown from 'react-markdown';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import remarkGfm from 'remark-gfm';
-import { useBlogData } from '../hooks/useBlogData';
-import type { BlogPost } from '../portfolio';
+import ThemeToggle from '../../components/layout/ThemeToggle';
+import { useBlogData } from '../../hooks/useBlogData';
+import type { BlogPost } from '../../portfolio';
 import './BlogPostPage.css';
 
 const BlogPostPage = () => {
@@ -123,6 +124,7 @@ const BlogPostPage = () => {
           </ReactMarkdown>
         </article>
       </div>
+      <ThemeToggle />
     </div>
   );
 };

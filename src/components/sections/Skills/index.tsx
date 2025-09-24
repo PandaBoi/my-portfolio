@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { skillsSection } from '../portfolio';
+import { skillsSection } from '../../../data/portfolio';
 import {
   FaPython, FaGitAlt, FaBrain,
   FaDatabase

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import type { BlogFolder, BlogPost } from '../portfolio';
-import { blogFolders, discoverBlogPosts, loadMarkdownContent } from '../utils/blogDiscovery';
+import type { BlogFolder, BlogPost } from '../data/types';
+import { discoverBlogPosts, loadMarkdownContent } from '../utils/blogDiscovery';
+import { blogFolders } from '../data/blog';
 
 export const useBlogData = () => {
   const [posts, setPosts] = useState<BlogPost[]>([]);

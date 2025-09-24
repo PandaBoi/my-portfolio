@@ -1,9 +1,9 @@
 import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
 import './App.css';
 import { ThemeProvider } from './context/ThemeContext';
-import BlogPage from './pages/BlogPage';
-import BlogPostPage from './pages/BlogPostPage';
-import HomePage from './pages/HomePage';
+import BlogPage from './pages/Blog';
+import BlogPostPage from './pages/BlogPost';
+import HomePage from './pages/Home';
 
 function App() {
   return (

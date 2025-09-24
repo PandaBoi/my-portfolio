@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { experienceSection } from '../portfolio';
+import { experienceSection } from '../../../data/portfolio';
 import { FaCalendarAlt, FaRobot, FaBrain } from 'react-icons/fa';
 import './Experience.css';
 

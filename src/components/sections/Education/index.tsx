@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { educationSection } from '../portfolio';
+import { educationSection } from '../../../data/portfolio';
 import './Education.css';
 
 const MotionDiv = motion.div;

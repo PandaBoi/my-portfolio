@@ -134,7 +134,7 @@
 .post-card h4 {
   margin-bottom: 8px;
   color: var(--text-color);
-  font-size: 1.1rem;
+  font-size: 1.3rem;
   line-height: 1.4;
 }
 
@@ -142,6 +142,7 @@
   color: var(--text-secondary);
   line-height: 1.5;
   margin-bottom: 12px;
+  font-size: 1rem;
 }
 
 .read-time {
@@ -164,4 +165,29 @@
   .posts-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* Topic Tags Styles */
+.post-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.topic-tag {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 16px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: lowercase;
+  letter-spacing: 0.025em;
+  transition: all 0.2s ease;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.topic-tag:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
 }

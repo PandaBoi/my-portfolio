@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { FaArrowLeft, FaCalendarAlt, FaFolderOpen, FaTags } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
-import { useBlogData } from '../hooks/useBlogData';
+import ThemeToggle from '../../components/layout/ThemeToggle';
+import { useBlogData } from '../../hooks/useBlogData';
 import './BlogPage.css';
 
 type ViewMode = 'date' | 'topic' | 'directory';
@@ -9,6 +10,29 @@ type ViewMode = 'date' | 'topic' | 'directory';
 const BlogPage = () => {
   const [viewMode, setViewMode] = useState<ViewMode>('date');
   const { posts, folders, getPostsByTopic, loading, error } = useBlogData();
+
+  // Generate consistent subtle colors for topic tags
+  const getTopicColor = (topic: string) => {
+    const colors = [
+      { bg: '#EFF6FF', text: '#1D4ED8' }, // blue
+      { bg: '#ECFDF5', text: '#047857' }, // emerald
+      { bg: '#FFFBEB', text: '#B45309' }, // amber
+      { bg: '#FEF2F2', text: '#DC2626' }, // red
+      { bg: '#F3E8FF', text: '#7C3AED' }, // violet
+      { bg: '#ECFEFF', text: '#0891B2' }, // cyan
+      { bg: '#F7FEE7', text: '#65A30D' }, // lime
+      { bg: '#FFF7ED', text: '#EA580C' }, // orange
+      { bg: '#FDF2F8', text: '#DB2777' }, // pink
+      { bg: '#EEF2FF', text: '#4F46E5' }, // indigo
+    ];
+
+    // Use topic string to generate consistent hash for color selection
+    let hash = 0;
+    for (let i = 0; i < topic.length; i++) {
+      hash = ((hash << 5) - hash + topic.charCodeAt(i)) & 0xffffffff;
+    }
+    return colors[Math.abs(hash) % colors.length];
+  };
 
   if (loading) {
     return (
@@ -51,15 +75,24 @@ const BlogPage = () => {
                   </span>
                 </div>
               </div>
-              <p className="post-excerpt">{post.excerpt}</p>
-              <div className="post-footer">
-                <div className="post-topics">
-                  {post.topics.map((topic) => (
-                    <span key={topic} className="topic-tag">{topic}</span>
-                  ))}
-                </div>
-                {post.readTime && <span className="read-time">{post.readTime}</span>}
-              </div>
+                  <p className="post-excerpt">{post.excerpt}</p>
+                  <div className="post-footer">
+                    <div className="post-topics">
+                      {post.topics.map((topic) => (
+                        <span
+                          key={topic}
+                          className="topic-tag"
+                          style={{
+                            backgroundColor: getTopicColor(topic).bg,
+                            color: getTopicColor(topic).text
+                          }}
+                        >
+                          {topic}
+                        </span>
+                      ))}
+                    </div>
+                    {post.readTime && <span className="read-time">{post.readTime}</span>}
+                  </div>
             </Link>
           </div>
         ))}
@@ -75,7 +108,17 @@ const BlogPage = () => {
         {Object.entries(topicGroups).map(([topic, posts]) => (
           <div key={topic} className="topic-group">
             <h3 className="topic-title">
-              <FaTags /> {topic} ({posts.length})
+              <FaTags />
+              <span
+                className="topic-tag topic-header-tag"
+                style={{
+                  backgroundColor: getTopicColor(topic).bg,
+                  color: getTopicColor(topic).text
+                }}
+              >
+                {topic}
+              </span>
+              ({posts.length})
             </h3>
             <div className="topic-posts">
               {posts.map((post) => (
@@ -119,6 +162,20 @@ const BlogPage = () => {
                     <Link to={`/blog/${post.folder}/${post.slug}`}>
                       <h4>{post.title}</h4>
                       <p>{post.excerpt}</p>
+                      <div className="post-topics">
+                        {post.topics.map((topic) => (
+                          <span
+                            key={topic}
+                            className="topic-tag"
+                            style={{
+                              backgroundColor: getTopicColor(topic).bg,
+                              color: getTopicColor(topic).text
+                            }}
+                          >
+                            {topic}
+                          </span>
+                        ))}
+                      </div>
                       <div className="post-meta">
                         <span className="post-date">
                           <FaCalendarAlt /> {new Date(post.date).toLocaleDateString()}
@@ -185,6 +242,7 @@ const BlogPage = () => {
           {renderContent()}
         </div>
       </div>
+      <ThemeToggle />
     </div>
   );
 };

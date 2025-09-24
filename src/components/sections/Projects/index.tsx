@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { projectsSection } from '../portfolio';  // Add this import
+import { projectsSection } from '../../../data/portfolio';  // Add this import
 import './Projects.css';
 
 const MotionDiv = motion.div;
@@ -39,15 +39,27 @@ const Projects = () => {
               variants={item}
             >
               <div className="project-header">
-                <h3 className="project-title">{project.title}</h3>
-                <h4 className="project-subtitle">{project.organization}</h4>
+                <h3 className="project-title">{project.name}</h3>
+                <div className="project-tech-stack">
+                  {project.techStack.map((tech, index) => (
+                    <span key={index} className="tech-tag">{tech}</span>
+                  ))}
+                </div>
               </div>
               <div className="project-description">
-                <ul>
-                  {project.description.map((desc, index) => (
-                    <li key={index}>{desc}</li>
-                  ))}
-                </ul>
+                <p>{project.description}</p>
+                <div className="project-links">
+                  {project.githubUrl && (
+                    <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+                      GitHub
+                    </a>
+                  )}
+                  {project.liveUrl && (
+                    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                      Live Demo
+                    </a>
+                  )}
+                </div>
               </div>
             </MotionDiv>
           ))}

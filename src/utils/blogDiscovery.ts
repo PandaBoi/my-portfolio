@@ -1,12 +1,16 @@
-import type { BlogFolder, BlogPost } from '../portfolio';
+import { blogFolders } from '../data/blog';
+import type { BlogPost } from '../data/types';
 
 // Simple frontmatter parser that works in the browser
 const parseFrontmatter = (content: string) => {
+  // Trim leading whitespace and normalize line endings
+  const normalizedContent = content.trim().replace(/\r\n/g, '\n');
+
   const frontmatterRegex = /^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/;
-  const match = content.match(frontmatterRegex);
+  const match = normalizedContent.match(frontmatterRegex);
 
   if (!match) {
-    return { data: {}, content };
+    return { data: {}, content: normalizedContent };
   }
 
   const frontmatterText = match[1];
@@ -39,28 +43,6 @@ const parseFrontmatter = (content: string) => {
 
   return { data, content: markdownContent };
 };
-
-// Define the blog folders structure
-export const blogFolders: BlogFolder[] = [
-  {
-    name: "Machine Learning",
-    slug: "machine-learning",
-    description: "Deep dives into ML concepts, research, and implementations",
-    color: "#4F46E5"
-  },
-  {
-    name: "Projects",
-    slug: "projects",
-    description: "Technical breakdowns of personal and professional projects",
-    color: "#059669"
-  },
-  {
-    name: "Thoughts",
-    slug: "thoughts",
-    description: "Reflections on technology, career, and industry trends",
-    color: "#DC2626"
-  }
-];
 
 // Function to discover all markdown files in the blog directory
 export const discoverBlogPosts = async (): Promise<BlogPost[]> => {
