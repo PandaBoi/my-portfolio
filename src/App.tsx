@@ -1,25 +1,22 @@
+import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
 import './App.css';
-import Education from './components/Education';
-import Experience from './components/Experience';
-import Hero from './components/Hero';
-import Projects from './components/Projects';
-import Skills from './components/Skills';
-import ThemeToggle from './components/ThemeToggle';
 import { ThemeProvider } from './context/ThemeContext';
+import BlogPage from './pages/BlogPage';
+import BlogPostPage from './pages/BlogPostPage';
+import HomePage from './pages/HomePage';
 
 function App() {
   return (
     <ThemeProvider>
-      <div className="App">
-        <div className="content-wrapper">
-          <Hero />
-          <Experience />
-          <Education />
-          <Skills />
-          <Projects />
-          <ThemeToggle />
+      <Router>
+        <div className="App">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/blog" element={<BlogPage />} />
+            <Route path="/blog/:folder/:slug" element={<BlogPostPage />} />
+          </Routes>
         </div>
-      </div>
+      </Router>
     </ThemeProvider>
   );
 }

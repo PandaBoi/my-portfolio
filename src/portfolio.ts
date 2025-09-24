@@ -11,13 +11,7 @@ interface Greeting {
   resumeLink: string;
 }
 
-interface Experience {
-  role: string;
-  company: string;
-  date: string;
-  description: string[];
-  technologies?: string[];
-}
+// Removed unused Experience interface - using inline type in experienceSection
 
 interface Education {
   school: string;
@@ -33,11 +27,29 @@ interface EducationSection {
   schools: Education[];
 }
 
-interface Project {
+// Removed unused Project interface - using inline type in projectsSection
+
+interface BlogPost {
   title: string;
-  organization: string;
+  slug: string;
   date: string;
-  description: string[];
+  folder: string;
+  topics: string[];
+  excerpt: string;
+  markdownPath: string;
+  readTime?: string;
+}
+
+interface BlogFolder {
+  name: string;
+  slug: string;
+  description: string;
+  color: string;
+}
+
+interface BlogSection {
+  folders: BlogFolder[];
+  posts: BlogPost[];
 }
 
 const greeting: Greeting = {
@@ -202,8 +214,61 @@ const projectsSection: {
   ]
 };
 
-export {
-    educationSection, experienceSection, greeting, projectsSection, skillsSection, socialMediaLinks
+const blogSection: BlogSection = {
+  folders: [
+    {
+      name: "Machine Learning",
+      slug: "machine-learning",
+      description: "Deep dives into ML concepts, research, and implementations",
+      color: "#4F46E5"
+    },
+    {
+      name: "Projects",
+      slug: "projects",
+      description: "Technical breakdowns of personal and professional projects",
+      color: "#059669"
+    },
+    {
+      name: "Thoughts",
+      slug: "thoughts",
+      description: "Reflections on technology, career, and industry trends",
+      color: "#DC2626"
+    }
+  ],
+  posts: [
+    {
+      title: "Understanding Transformer Architecture",
+      slug: "understanding-transformers",
+      date: "2024-01-15",
+      folder: "machine-learning",
+      topics: ["transformers", "attention", "nlp"],
+      excerpt: "A comprehensive guide to understanding how transformers work under the hood.",
+      markdownPath: "/blog/machine-learning/understanding-transformers.md",
+      readTime: "8 min read"
+    },
+    {
+      title: "Building My Portfolio Website",
+      slug: "building-portfolio",
+      date: "2024-01-10",
+      folder: "projects",
+      topics: ["react", "typescript", "web-development"],
+      excerpt: "The technical decisions and challenges faced while building this portfolio.",
+      markdownPath: "/blog/projects/building-portfolio.md",
+      readTime: "5 min read"
+    },
+    {
+      title: "The Future of AI in Software Engineering",
+      slug: "ai-future-software",
+      date: "2024-01-05",
+      folder: "thoughts",
+      topics: ["ai", "software-engineering", "future"],
+      excerpt: "My thoughts on how AI will reshape the software development landscape.",
+      markdownPath: "/blog/thoughts/ai-future-software.md",
+      readTime: "6 min read"
+    }
+  ]
 };
-export type { Education, EducationSection };
+
+export { blogSection, educationSection, experienceSection, greeting, projectsSection, skillsSection, socialMediaLinks };
+export type { BlogFolder, BlogPost, BlogSection, Education, EducationSection };
 
